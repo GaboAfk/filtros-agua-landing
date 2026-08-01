@@ -3,6 +3,7 @@ import type { Product } from "@/lib/products";
 import { products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
 import { CheckIcon, WhatsAppIcon } from "@/components/icons";
 
 function ProductCard({ product }: { product: Product }) {
@@ -11,7 +12,7 @@ function ProductCard({ product }: { product: Product }) {
   )}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_24px_60px_-45px_rgba(2,132,199,0.8)] transition-shadow hover:shadow-[0_30px_70px_-40px_rgba(2,132,199,0.7)]">
+    <article className="flex w-full flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_24px_60px_-45px_rgba(2,132,199,0.8)] transition-shadow hover:shadow-[0_30px_70px_-40px_rgba(2,132,199,0.7)]">
       <div className="relative surface-mist border-b border-sky-100 p-6">
         {product.featured && (
           <span className="absolute top-5 right-5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
@@ -39,7 +40,9 @@ function ProductCard({ product }: { product: Product }) {
           <p className="mt-1 text-sm text-slate-500">{product.tagline}</p>
         </div>
 
-        <p className="text-sm leading-relaxed text-slate-600">{product.description}</p>
+        <p className="text-sm leading-relaxed text-slate-600">
+          {product.description}
+        </p>
 
         <ul className="grid gap-2.5">
           {product.highlights.map((item) => (
@@ -54,13 +57,16 @@ function ProductCard({ product }: { product: Product }) {
           {product.specs.map((spec) => (
             <div key={spec.label} className="bg-white px-4 py-3">
               <dt className="text-xs text-slate-500">{spec.label}</dt>
-              <dd className="mt-0.5 text-sm font-medium text-slate-900">{spec.value}</dd>
+              <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                {spec.value}
+              </dd>
             </div>
           ))}
         </dl>
 
         <p className="rounded-2xl bg-sky-50 px-4 py-3 text-sm text-slate-600">
-          <span className="font-medium text-slate-900">Ideal para:</span> {product.bestFor}
+          <span className="font-medium text-slate-900">Ideal para:</span>{" "}
+          {product.bestFor}
         </p>
 
         <a
@@ -89,17 +95,21 @@ export function ProductsSection() {
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-2">
-          {products.map((product) => (
-            <ProductCard key={product.slug} product={product} />
+          {products.map((product, index) => (
+            <Reveal key={product.slug} delay={index * 0.12} className="flex">
+              <ProductCard product={product} />
+            </Reveal>
           ))}
         </div>
 
-        <p className="mt-10 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-          <span className="font-semibold">Importante:</span> la instalación debe
-          realizarla un plomero profesional. Si la presión de la red supera la
-          presión nominal del equipo, es obligatorio instalar una válvula
-          reductora de presión aguas arriba.
-        </p>
+        <Reveal className="mt-10">
+          <p className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
+            <span className="font-semibold">Importante:</span> la instalación
+            debe realizarla un plomero profesional. Si la presión de la red
+            supera la presión nominal del equipo, es obligatorio instalar una
+            válvula reductora de presión aguas arriba.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

@@ -11,10 +11,33 @@ const stats = [
 
 export function Hero() {
   return (
-    <section id="inicio" className="surface-mist relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+    <section
+      id="inicio"
+      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_12%_0%,rgba(56,189,248,0.22),transparent_60%),radial-gradient(45%_45%_at_90%_10%,rgba(34,211,238,0.18),transparent_65%)]"
+        className="absolute inset-0 -z-20 overflow-hidden"
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster="/video/hero-agua-poster.jpg"
+          className="h-full w-full object-cover"
+        >
+          <source src="/video/hero-agua-loop.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-white/82 backdrop-blur-[2px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.75)_0%,rgba(242,249,255,0.55)_45%,#ffffff_100%)]"
       />
 
       <div className="container-page grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
@@ -24,8 +47,8 @@ export function Hero() {
           </span>
 
           <h1 className="mt-6 text-4xl leading-[1.05] font-semibold tracking-tight text-balance text-slate-900 sm:text-5xl lg:text-6xl">
-            Agua <span className="text-gradient">pura y transparente</span> desde
-            la acometida hasta el vaso
+            Agua <span className="text-gradient">pura y transparente</span>{" "}
+            desde la acometida hasta el vaso
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
@@ -42,7 +65,10 @@ export function Hero() {
               "Garantía de fábrica",
               "Asesoría sin costo",
             ].map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-sm text-slate-700">
+              <li
+                key={item}
+                className="flex items-center gap-2.5 text-sm text-slate-700"
+              >
                 <CheckIcon className="h-5 w-5 shrink-0 text-brand" />
                 {item}
               </li>
@@ -87,7 +113,9 @@ export function Hero() {
           </div>
           <div className="absolute -bottom-6 left-4 rounded-2xl border border-sky-100 bg-white px-4 py-3 shadow-lg sm:left-8">
             <p className="text-xs text-slate-500">Esterilización UVC</p>
-            <p className="text-lg font-semibold text-slate-900">99,98 % de E. coli</p>
+            <p className="text-lg font-semibold text-slate-900">
+              99,98 % de E. coli
+            </p>
           </div>
         </div>
       </div>
@@ -96,7 +124,9 @@ export function Hero() {
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-sky-100 bg-sky-100 shadow-sm lg:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-white px-5 py-6">
-              <dt className="text-2xl font-semibold text-brand sm:text-3xl">{stat.value}</dt>
+              <dt className="text-2xl font-semibold text-brand sm:text-3xl">
+                {stat.value}
+              </dt>
               <dd className="mt-1 text-sm text-slate-500">{stat.label}</dd>
             </div>
           ))}

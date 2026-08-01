@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { benefits } from "@/lib/products";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
 import {
   DropIcon,
   GaugeIcon,
@@ -10,13 +11,20 @@ import {
   WrenchIcon,
 } from "@/components/icons";
 
-const icons = [ShieldIcon, SparkIcon, WrenchIcon, DropIcon, LeafIcon, GaugeIcon];
+const icons = [
+  ShieldIcon,
+  SparkIcon,
+  WrenchIcon,
+  DropIcon,
+  LeafIcon,
+  GaugeIcon,
+];
 
 export function BenefitsSection() {
   return (
     <section id="beneficios" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-page grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div className="relative">
+        <Reveal className="relative">
           <div
             aria-hidden="true"
             className="absolute inset-8 -z-10 rounded-full bg-sky-200/50 blur-3xl"
@@ -31,7 +39,7 @@ export function BenefitsSection() {
               className="mx-auto h-[26rem] w-auto rounded-2xl object-contain"
             />
           </div>
-        </div>
+        </Reveal>
 
         <div>
           <SectionHeading
@@ -44,17 +52,23 @@ export function BenefitsSection() {
             {benefits.map((benefit, index) => {
               const Icon = icons[index % icons.length];
               return (
-                <div key={benefit.title} className="flex gap-4">
+                <Reveal
+                  key={benefit.title}
+                  delay={(index % 2) * 0.1}
+                  className="flex gap-4"
+                >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-50 text-brand ring-1 ring-sky-200">
                     <Icon className="h-5.5 w-5.5" />
                   </span>
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900">{benefit.title}</h3>
+                    <h3 className="text-base font-semibold text-slate-900">
+                      {benefit.title}
+                    </h3>
                     <p className="mt-1 text-sm leading-relaxed text-slate-600">
                       {benefit.description}
                     </p>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>

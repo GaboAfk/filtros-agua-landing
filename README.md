@@ -12,7 +12,10 @@ Además incluye un catálogo con las siete series de purificadores RO bajo encim
 ONEMI (X3, H, A8, E, F, V y W) con fotos, fichas y precios de referencia del fabricante,
 y una sección sobre filtración de microplásticos.
 
-Diseño en tema claro (blancos y azules) para transmitir pureza.
+Diseño en tema claro (blancos y azules) para transmitir pureza, con video de fondo en el
+hero (`public/video/hero-agua-loop.mp4`) y animaciones de aparición al hacer scroll con
+[`motion`](https://motion.dev) (componente `src/components/reveal.tsx`, respeta
+`prefers-reduced-motion`).
 
 ## Desarrollo
 
@@ -32,8 +35,9 @@ Todo el contenido editable vive en dos archivos:
 - `src/lib/products.ts` — productos destacados, catálogo de series (`catalog`), etapas de
   filtración, datos de microplásticos, beneficios, pasos de instalación y FAQ.
 
-Las imágenes de producto están en `public/products/`. Al reemplazarlas, mantén los mismos
-nombres de archivo o actualiza la propiedad `image` del producto.
+Las imágenes de producto están en `public/products/`, las fotos ambiente en
+`public/images/` y el video del hero en `public/video/`. Al reemplazarlas, mantén los
+mismos nombres de archivo o actualiza las rutas correspondientes.
 
 El formulario de contacto no usa backend: arma el mensaje y abre WhatsApp con los datos
 del interesado. Para enviarlo a un CRM o correo, sustituye `handleSubmit` en

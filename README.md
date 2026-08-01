@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Filtros de Agua — Landing
 
-## Getting Started
+Landing page profesional (Next.js 16 + TypeScript + Tailwind CSS 4) para la venta e
+instalación de dos equipos de filtración:
 
-First, run the development server:
+- **Pre-filtro central de sedimentos 40 µm** — punto de entrada, 4.000 L/h, 0,1–0,4 MPa,
+  0–50 °C, malla lavable con válvula de retrolavado y manómetro.
+- **Sistema de ósmosis inversa 5 etapas + UVC** — punto de consumo: PPF, GAC, CTO,
+  membrana RO, filtro mineral alcalino MIC (+pH) y esterilización ultravioleta.
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Personalización
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Todo el contenido editable vive en dos archivos:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/site.ts` — marca, teléfono, WhatsApp, correo, dirección, horario y navegación.
+  El número de WhatsApp (`whatsapp`) va en formato internacional sin `+` ni espacios.
+- `src/lib/products.ts` — productos, especificaciones, etapas de filtración, beneficios,
+  pasos de instalación y preguntas frecuentes.
 
-## Learn More
+Las imágenes de producto están en `public/products/`. Al reemplazarlas, mantén los mismos
+nombres de archivo o actualiza la propiedad `image` del producto.
 
-To learn more about Next.js, take a look at the following resources:
+El formulario de contacto no usa backend: arma el mensaje y abre WhatsApp con los datos
+del interesado. Para enviarlo a un CRM o correo, sustituye `handleSubmit` en
+`src/components/contact-section.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/          layout, page, sitemap.ts, robots.ts, globals.css
+  components/   secciones de la landing (hero, productos, tecnología, FAQ, contacto…)
+  lib/          site.ts (configuración) y products.ts (contenido)
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SEO incluido: metadata Open Graph/Twitter, `sitemap.xml`, `robots.txt` y datos
+estructurados JSON-LD (`LocalBusiness`, `Product`, `FAQPage`).

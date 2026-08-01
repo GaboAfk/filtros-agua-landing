@@ -8,6 +8,12 @@ instalación de dos equipos de filtración:
 - **Sistema de ósmosis inversa 5 etapas + UVC** — punto de consumo: PPF, GAC, CTO,
   membrana RO, filtro mineral alcalino MIC (+pH) y esterilización ultravioleta.
 
+Además incluye un catálogo con las siete series de purificadores RO bajo encimera de
+ONEMI (X3, H, A8, E, F, V y W) con fotos, fichas y precios de referencia del fabricante,
+y una sección sobre filtración de microplásticos.
+
+Diseño en tema claro (blancos y azules) para transmitir pureza.
+
 ## Desarrollo
 
 ```bash
@@ -23,8 +29,8 @@ Todo el contenido editable vive en dos archivos:
 
 - `src/lib/site.ts` — marca, teléfono, WhatsApp, correo, dirección, horario y navegación.
   El número de WhatsApp (`whatsapp`) va en formato internacional sin `+` ni espacios.
-- `src/lib/products.ts` — productos, especificaciones, etapas de filtración, beneficios,
-  pasos de instalación y preguntas frecuentes.
+- `src/lib/products.ts` — productos destacados, catálogo de series (`catalog`), etapas de
+  filtración, datos de microplásticos, beneficios, pasos de instalación y FAQ.
 
 Las imágenes de producto están en `public/products/`. Al reemplazarlas, mantén los mismos
 nombres de archivo o actualiza la propiedad `image` del producto.
@@ -41,6 +47,9 @@ src/
   components/   secciones de la landing (hero, productos, tecnología, FAQ, contacto…)
   lib/          site.ts (configuración) y products.ts (contenido)
 ```
+
+Las fotos y las especificaciones del catálogo provienen de las fichas públicas de
+[onemiro.com](https://www.onemiro.com/es/product-classic/).
 
 SEO incluido: metadata Open Graph/Twitter, `sitemap.xml`, `robots.txt` y datos
 estructurados JSON-LD (`LocalBusiness`, `Product`, `FAQPage`).

@@ -4,26 +4,26 @@ import { DropIcon } from "@/components/icons";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-ink-soft/60">
+    <footer className="surface-mist border-t border-sky-100">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-aqua/15 text-aqua ring-1 ring-aqua/30">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-sky-100 text-brand ring-1 ring-sky-200">
               <DropIcon className="h-5 w-5" />
             </span>
-            <span className="text-lg font-semibold text-white">{siteConfig.name}</span>
+            <span className="text-lg font-semibold text-slate-900">{siteConfig.name}</span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
             {siteConfig.description}
           </p>
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-white">Equipos</p>
-          <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+          <p className="text-sm font-semibold text-slate-900">Equipos</p>
+          <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
             {products.map((product) => (
               <li key={product.slug}>
-                <a href={`#${product.slug}`} className="transition-colors hover:text-aqua">
+                <a href="#productos" className="transition-colors hover:text-brand">
                   {product.shortName}
                 </a>
               </li>
@@ -32,11 +32,11 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-white">Navegación</p>
-          <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+          <p className="text-sm font-semibold text-slate-900">Navegación</p>
+          <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors hover:text-aqua">
+                <a href={link.href} className="transition-colors hover:text-brand">
                   {link.label}
                 </a>
               </li>
@@ -45,7 +45,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-line">
+      <div className="border-t border-sky-100">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             {`© ${new Date().getFullYear()} ${siteConfig.legalName}. Todos los derechos reservados.`}

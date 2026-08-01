@@ -14,14 +14,14 @@ const icons = [ShieldIcon, SparkIcon, WrenchIcon, DropIcon, LeafIcon, GaugeIcon]
 
 export function BenefitsSection() {
   return (
-    <section id="beneficios" className="border-t border-line/60 py-20 md:py-28">
+    <section id="beneficios" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-page grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute inset-8 -z-10 rounded-full bg-aqua/15 blur-3xl"
+            className="absolute inset-8 -z-10 rounded-full bg-sky-200/50 blur-3xl"
           />
-          <div className="overflow-hidden rounded-3xl border border-line bg-ink-soft p-4">
+          <div className="surface-mist overflow-hidden rounded-3xl border border-sky-100 p-4 shadow-[0_24px_60px_-45px_rgba(2,132,199,0.8)]">
             <Image
               src="/products/prefiltro-40um-producto.jpg"
               alt="Pre-filtro central de sedimentos de 40 micras con manómetro y válvula de purga"
@@ -45,12 +45,12 @@ export function BenefitsSection() {
               const Icon = icons[index % icons.length];
               return (
                 <div key={benefit.title} className="flex gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-aqua/10 text-aqua ring-1 ring-aqua/20">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-50 text-brand ring-1 ring-sky-200">
                     <Icon className="h-5.5 w-5.5" />
                   </span>
                   <div>
-                    <h3 className="text-base font-semibold text-white">{benefit.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                    <h3 className="text-base font-semibold text-slate-900">{benefit.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
                       {benefit.description}
                     </p>
                   </div>

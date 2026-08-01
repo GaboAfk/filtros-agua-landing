@@ -3,7 +3,7 @@ export const siteConfig = {
   legalName: "HidroPura Water Systems",
   tagline: "Agua pura en cada gota de tu hogar",
   description:
-    "Instalación y venta de pre-filtros de sedimentos y sistemas de ósmosis inversa con esterilización UVC. Asesoría, instalación profesional y mantenimiento.",
+    "Venta e instalación de pre-filtros de sedimentos y sistemas de ósmosis inversa ONEMI con esterilización UVC. Asesoría, instalación profesional y mantenimiento.",
   url: "https://hidropura.example.com",
   email: "ventas@hidropura.com",
   phone: "+58 412 000 0000",
@@ -24,8 +24,9 @@ export const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeUR
 
 export const navLinks = [
   { href: "#productos", label: "Productos" },
+  { href: "#catalogo", label: "Catálogo" },
+  { href: "#microplasticos", label: "Microplásticos" },
   { href: "#tecnologia", label: "Tecnología" },
-  { href: "#beneficios", label: "Beneficios" },
   { href: "#proceso", label: "Instalación" },
   { href: "#faq", label: "FAQ" },
   { href: "#contacto", label: "Contacto" },

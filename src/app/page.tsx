@@ -1,6 +1,8 @@
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { ProductsSection } from "@/components/products-section";
+import { CatalogSection } from "@/components/catalog-section";
+import { MicroplasticsSection } from "@/components/microplastics-section";
 import { TechnologySection } from "@/components/technology-section";
 import { BenefitsSection } from "@/components/benefits-section";
 import { ProcessSection } from "@/components/process-section";
@@ -9,7 +11,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { faqs, products } from "@/lib/products";
+import { catalog, faqs, products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
 const jsonLd = {
@@ -37,6 +39,18 @@ const jsonLd = {
         value: spec.value,
       })),
     })),
+    ...catalog.map((item) => ({
+      "@type": "Product",
+      name: item.name,
+      description: item.tagline,
+      image: `${siteConfig.url}${item.image}`,
+      category: "Purificador de ósmosis inversa",
+      additionalProperty: item.specs.map((spec) => ({
+        "@type": "PropertyValue",
+        name: spec.label,
+        value: spec.value,
+      })),
+    })),
     {
       "@type": "FAQPage",
       mainEntity: faqs.map((faq) => ({
@@ -59,6 +73,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <ProductsSection />
+        <CatalogSection />
+        <MicroplasticsSection />
         <TechnologySection />
         <BenefitsSection />
         <ProcessSection />

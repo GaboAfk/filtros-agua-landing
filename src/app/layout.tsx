@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     "filtro de agua",
     "pre-filtro de sedimentos",
     "ósmosis inversa",
+    "filtro de microplásticos",
+    "purificador de agua ONEMI",
     "purificador de agua",
     "filtro 40 micras",
     "UVC",
@@ -48,7 +50,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
